@@ -1,7 +1,7 @@
-Welcome to the Lucterios wiki!
+# Welcome to the Lucterios wiki!
 
-Introduction
+## Introduction
 
-Lucterios installation
+## Lucterios installation
 
-How to develop new module for Lucterios
+## How to develop new module for Lucterios
