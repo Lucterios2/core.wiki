@@ -1,4 +1,4 @@
-_Prerequisite:_ To install Lucterios V2 and have an instance created.
+_Prerequisite:_ To install Lucterios V2 and have an instance created.  
 In the reste of this tutorial, we call "dev" your working instance and we suppose you want to create the module "foobar"
 
 # Create new module
