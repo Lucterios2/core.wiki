@@ -7,6 +7,12 @@ So it's very simple:
 
 `python manager_dev.py startapp foobar`
 
+Then, you need to add and update this in your `foobar/__init__.py`:
+
+    # -*- coding: utf-8 -*-
+    __version__ = "my version number"
+    __title__ = "my title"
+
 To add this new module in your "dev" instance, use this command:
 
 `lucterios_admin.py modif --name dev --module lucterios.contacts,foobar --appli lucterios.standard`
