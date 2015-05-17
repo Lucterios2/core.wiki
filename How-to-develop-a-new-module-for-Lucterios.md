@@ -25,7 +25,7 @@ In models module, adds your class data models. That remains Django models.
 Small characteristic for the generation of view:  
 I invite you to add to your model, the attached tables to describe the light 'view' 'edition', 'search' and the associated grid which fields you want to use.
 
-    <classname> __ showfields = []
+    <classname> __ showfields = {}
     <classname> __ editfields = []
     <classname> __ SearchFields = []
     default_fields = []
@@ -46,8 +46,15 @@ I invite you to use the dedicated classes below.
 
 In the latter, you will add two designer:
 - `ActionsManage.affect`: To assign the action to an accessible button to view other (add, modify, show, print, ...)
-- `MenuManage.describ`: To partner for him right to access (class 'permission' of Django).  
-Optional parameters with this action allow to associate it as a menu item.
+- `MenuManage.describ`: To set needed right to access (class 'permission' of Django).  
+
+    Optional parameters:
+    - modal: should the opened window be modal? default FORMTYPE_MODAL, other possibilities:
+
+        FORMTYPE_NOMODAL, FORMTYPE_REFRESH
+
+    - menu_parent: parent node of the menu item, default None
+    - menu_desc: label of the menu item, default None
 
 I invite you to inspire you the module `lucterios.contacts.views_contacts` to understand the syntax:
 
