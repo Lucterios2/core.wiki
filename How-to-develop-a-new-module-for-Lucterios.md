@@ -24,7 +24,7 @@ In models module, adds your class data models. That remains Django models.
 
 Small characteristic for the generation of view:  
 I invite you to add to your model, the attached tables to describe the light 'view' 'edition', 'search' and the associated grid which fields you want to use.  
-`     <classname> __ showfields = {}`  
+`     <classname> __ showfields = []`  
      `<classname> __ editfields = []`  
      `<classname> __ SearchFields = []`  
      `default_fields = []`  
