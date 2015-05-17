@@ -23,11 +23,12 @@ _note:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) 
 In models module, adds your class data models. That remains Django models.
 
 Small characteristic for the generation of view:  
-I invite you to add to your model, the attached tables to describe the light 'view' 'edition', 'search' and the associated grid which fields you want to use.  
-`     <classname> __ showfields = []`  
-     `<classname> __ editfields = []`  
-     `<classname> __ SearchFields = []`  
-     `default_fields = []`  
+I invite you to add to your model, the attached tables to describe the light 'view' 'edition', 'search' and the associated grid which fields you want to use.
+
+    <classname> __ showfields = []
+    <classname> __ editfields = []
+    <classname> __ SearchFields = []
+    default_fields = []
 
 I invite you to inspire you the module "lucterios.contacts.models" to understand the syntax.
 The function 'edit', 'show', 'can_delete' may be added (optional) to customize specific behavior of these models.
