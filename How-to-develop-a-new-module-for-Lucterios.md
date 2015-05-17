@@ -2,7 +2,7 @@ _Prerequisite:_ To install Lucterios V2 and have an instance created.
 In the reste of this tutorial, we call "dev" your working instance and we suppose you want to create the module "foobar"
 
 # Create new module
-We are in the Django world, so a Lucterios module is, in fact, like a Django application
+We are in the Django's world, so a Lucterios module is, in fact, a Django application using Lucterios capabilities
 So it's very simple:
 
 `python manager_dev.py startapp foobar`
@@ -19,32 +19,38 @@ To add this new module in your "dev" instance, use this command:
 
 _note:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
 
-# Create new models
-In models module, adds your class data models. That remains Django models.
+# Create models
+Models are mainly Django's models with some little differences.
 
-Small characteristic for the generation of view:  
-I invite you to add to your model, the attached tables to describe the light 'view' 'edition', 'search' and the associated grid which fields you want to use.
+First, in lucterios, you need to inherit of lucterios.framework.models.LucteriosModel and not Django's original inheritance
 
-    <classname> __ showfields = {}
-    <classname> __ editfields = []
-    <classname> __ SearchFields = []
-    default_fields = []
+Then, to use default form generation, you need to add a few tables:
 
-I invite you to inspire you the module "lucterios.contacts.models" to understand the syntax.
-The function 'edit', 'show', 'can_delete' may be added (optional) to customize specific behavior of these models.
+    <classname> __ showfields = {} # fields present in auto generated show form
+    <classname> __ editfields = {} # fields present in auto generated edit form
+    <classname> __ SearchFields = {} # fields present in auto generated search form
+    default_fields = {}
 
-The models of inheritance is possible in Django, also used Lucterios
+You should look at "lucterios.contacts.models" to understand the syntax.
+
+Finaly, some additionnal functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these models.
 
 # Create view
-In views module (or views_xxx module, to sort your actions) 
-Here we are in the customization Lucterios V2.
+Here is one of the powerfull adds of Lucterios
 
-You're going to add much class as feasible action by the user.  
-By default, you only need to specify them the title of the action, the icon, the associated model and the registration identification key
+You will have to add 1 class by action but, as long as you keep using default forms, you just need a few lines per class. example:
 
-I invite you to use the dedicated classes below.
+    @ActionsManage.affect('CustomField', 'add', 'edit')
+    @MenuManage.describ('CORE.add_parameter')
+    class CustomFieldAddModify(XferAddEditor):
+        icon = "fields.png"
+        model = CustomField
+        field_id = 'custom_field'
+        caption_add = _("Add custom field")
+        caption_modify = _("Modify custom field")
 
-In the latter, you will add two designer:
+This class and it's decorators is sufficient to add or edit a custom field in an Individual of the contact module.
+
 - `ActionsManage.affect`: To assign the action to an accessible button to view other (add, modify, show, print, ...)
 - `MenuManage.describ`: To set needed right to access (class 'permission' of Django).  
 
@@ -56,7 +62,8 @@ In the latter, you will add two designer:
     - menu_parent: parent node of the menu item, default None
     - menu_desc: label of the menu item, default None
 
-I invite you to inspire you the module `lucterios.contacts.views_contacts` to understand the syntax:
+You should check `lucterios.contacts.views_contacts` to understand the full syntax.
+In those classes, inheritance is the main aspect:
 
 1. `XferListEditor`  
     To display the registration list of a model
