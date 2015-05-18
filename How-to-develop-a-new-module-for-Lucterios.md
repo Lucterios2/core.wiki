@@ -15,7 +15,7 @@ Then, you need to add and update this in your `foobar/__init__.py`:
 
 To add this new module in your "dev" instance, use this command:
 
-`lucterios_admin.py modif --name dev --module lucterios.contacts,foobar --appli lucterios.standard`
+`lucterios_admin.py modif --name dev --module lucterios.contacts,foobar`
 
 _note:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
 
