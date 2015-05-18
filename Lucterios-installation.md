@@ -17,6 +17,7 @@ Other RPM Linux:
 `sudo yum install -y python-pip libfreetype6 libfreetype6-devel`
 
 ## Install with pip
+After requisite, open a console window and use with pip command (root access needed for Linux or Mac):  
 `pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard`
 
 ## update with Lucterios admin tools
