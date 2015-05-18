@@ -51,37 +51,33 @@ You will have to add 1 class by action but, as long as you keep using default fo
 
 This class and it's decorators is sufficient to add or edit a custom field in an Individual of the contact module.
 
-- `ActionsManage.affect`: To assign the action to an accessible button to view other (add, modify, show, print, ...)
+- `ActionsManage.affect`: To assign the action to an accessible button to view other  
+=> generic tag used: add, modify, show, edit, del, print, listing, label
 - `MenuManage.describ`: To set needed right to access (class 'permission' of Django).  
-
-    Optional parameters:
-    - modal: should the opened window be modal? default FORMTYPE_MODAL, other possibilities:
-
-        FORMTYPE_NOMODAL, FORMTYPE_REFRESH
-
-    - menu_parent: parent node of the menu item, default None
-    - menu_desc: label of the menu item, default None
-
+    Optional parameters using to define this action like menu item (not a menu item if not define):
+    - modal: FORMTYPE_MODAL or FORMTYPE_NOMODAL
+    - menu_parent: parent's name of the menu item
+    - menu_desc: test description of the menu item
 You should check `lucterios.contacts.views_contacts` to understand the full syntax.
-In those classes, inheritance is the main aspect:
 
+In those classes, inheritance is the main aspect:  
 1. `XferListEditor`  
-    To display the registration list of a model
+     To display the registration list of a model  
 2. `XferShowEditor`  
-    To display (read-only) recording of the model
+     To display (read-only) recording of the model  
 3. `XferAddEditor`  
-    To edit (writing) a record of the model.
-    Safeguard action is included in
+     To edit (writing) a record of the model.  
+     Safeguard action is included in  
 4. `XferDelete`  
-    To delete a record
+     To delete a record  
 5. `XferSearchEditor`  
-    To display a record search window
+     To display a record search window  
 6. `XferPrintAction`  
-    To print a 'show' was associated
+     To print a 'show' was associated  
 7. `XferPrintListing`  
-    To make a list of print
+     To make a list of print  
 8. `XferPrintLabel`  
-    To make a label printing
+     To make a label printing  
 9. `XferContainerCustom`, `XferSave`, `XferContainerAcknowledge` ..  
-    They are more basic view to make customized screens.  
-    95% of the modules do not have needs (at least, that's my goal)
+     They are more basic view to make customized screens.  
+     95% of the modules do not have needs (at least, that's my goal)
