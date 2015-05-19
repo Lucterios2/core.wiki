@@ -48,4 +48,5 @@ this will create an instance named "myInstance" on directory "/path/to/my/new/in
       -m MODULE, --module=MODULE:         Modules to add (comma separator) 
       -e EXTRA, --extra=EXTRA:            extra parameters (<name>=value,...)
       -f FILENAME, --file=FILENAME:       file name for restor or archive
-      -i INSTANCE_PATH, --instance_path=INSTANCE_PATH: Directory of instance storage
+      -i INSTANCE_PATH, --instance_path=INSTANCE_PATH: 
+                                          Directory of instance storage
