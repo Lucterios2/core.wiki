@@ -120,7 +120,7 @@ Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to
 # Create view
 Here is one of the powerfull adds of Lucterios
 
-You will have to add 1 class by action but, as long as you keep using default forms, you just need a few lines per class.  
+You will have to add one class by action but, as long as you keep using default forms, you just need a few lines per class.  
 example:
 
     @ActionsManage.affect('LegalEntity', 'show')
