@@ -89,17 +89,21 @@ The key empty correspond to the header of screen without tab.
 If it is a `list`, all field will be in header of screen without tab.  
 In the key, number before '@' sign will be remove: it's user to sort tab.  
 The using of `none` like a field name, include in this place, the fields list of inherited class.  
-If you want include many-to-one field, add it '_set' in suffix to the class name lower of this field linked.  
+If you want include many-to-one field, add it '_set' in suffix to the class name lower of this field linked.  .
+
 **[class name lower case]__editfields**  
 List of fields present in auto generated edit form
 There are the same syntax that for showfields list.  
+
 **[class name lower case]__searchfields**  
 List of fields present in auto generated search form  
 It's a `list` structure.
 The using of `none` like a field name, include in this place, the fields list of inherited class.  
+
 **default_fields**  
 List of fields present in auto generated grid or list  
 It's a `list` structure.
+
 **print_fields**  
 List of fields present in report editor for print list or label  
 It's a `list` structure.
@@ -109,16 +113,23 @@ Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to
 # Create view
 Here is one of the powerfull adds of Lucterios
 
-You will have to add 1 class by action but, as long as you keep using default forms, you just need a few lines per class. example:
+You will have to add 1 class by action but, as long as you keep using default forms, you just need a few lines per class.  
+example:
 
-    @ActionsManage.affect('CustomField', 'add', 'edit')
-    @MenuManage.describ('CORE.add_parameter')
-    class CustomFieldAddModify(XferAddEditor):
-        icon = "fields.png"
-        model = CustomField
-        field_id = 'custom_field'
-        caption_add = _("Add custom field")
-        caption_modify = _("Modify custom field")
+    @ActionsManage.affect('LegalEntity', 'show')
+    @MenuManage.describ('contacts.change_legalentity')
+    class LegalEntityShow(XferShowEditor):
+        caption = _("Show legal entity")
+        icon = "legalEntity.png"
+        model = LegalEntity
+        field_id = 'legal_entity'
+    
+    @MenuManage.describ('contacts.change_individual', FORMTYPE_NOMODAL, 'contact.actions', _('To find a legal entity following a set of criteria.'))
+    class LegalEntitySearch(XferSearchEditor):
+        caption = _("Legal entity search")
+        icon = "legalEntityFind.png"
+        model = LegalEntity
+        field_id = 'legal_entity'
 
 This class and it's decorators is sufficient to add or edit a custom field in an Individual of the contact module.
 
@@ -132,23 +143,12 @@ This class and it's decorators is sufficient to add or edit a custom field in an
 You should check `lucterios.contacts.views_contacts` to understand the full syntax.
 
 In those classes, inheritance is the main aspect:  
-1. `XferListEditor`  
-     To display the registration list of a model  
-2. `XferShowEditor`  
-     To display (read-only) recording of the model  
-3. `XferAddEditor`  
-     To edit (writing) a record of the model.  
-     Safeguard action is included in  
-4. `XferDelete`  
-     To delete a record  
-5. `XferSearchEditor`  
-     To display a record search window  
-6. `XferPrintAction`  
-     To print a 'show' was associated  
-7. `XferPrintListing`  
-     To make a list of print  
-8. `XferPrintLabel`  
-     To make a label printing  
-9. `XferContainerCustom`, `XferSave`, `XferContainerAcknowledge` ..  
-     They are more basic view to make customized screens.  
-     95% of the modules do not have needs (at least, that's my goal)
+1 `XferListEditor`: To display the registration list of a model  
+2 `XferShowEditor`: To display (read-only) recording of the model  
+3 `XferAddEditor`: To edit (writing) a record of the model. Safeguard action is included in.  
+4 `XferDelete`: To delete a record  
+5 `XferSearchEditor`: To display a record search window  
+6 `XferPrintAction`:  To print a 'show' was associated  
+7 `XferPrintListing`: To make a list of print  
+8 `XferPrintLabel`: To make a label printing  
+9 `XferContainerCustom`, `XferSave`, `XferContainerAcknowledge` ..:  They are more basic view to make customized screens. 95% of the modules do not have needs (at least, that's my goal)
