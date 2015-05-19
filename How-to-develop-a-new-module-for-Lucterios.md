@@ -32,16 +32,79 @@ Models are mainly Django's models with some little differences.
 
 First, in lucterios, you need to inherit of lucterios.framework.models.LucteriosModel and not Django's original inheritance
 
+For example, studies the `LegalEntity` model of `contacts`:
+
+    class LegalEntity(AbstractContact):
+        name = models.CharField(_('name'), max_length=100, blank=False)
+        structure_type = models.ForeignKey('StructureType', verbose_name=_('structure type'), null=True, on_delete=models.SET_NULL)
+        identify_number = models.CharField(_('identify number'), max_length=100, blank=True)
+    
+        legalentity__showfields = {_('001@Identity'):['name', 'structure_type', None, 'identify_number'], _('002@Management'):['responsability_set']}
+        legalentity__editfields = ['name', 'structure_type', None, 'identify_number']
+        legalentity__searchfields = ['name', 'structure_type', None, 'identify_number', \
+                'responsability_set.individual.firstname', 'responsability_set.individual.lastname', 'responsability_set.functions']
+        default_fields = ["name", 'tel1', 'tel2', 'email']
+        print_fields = ["name", 'structure_type', 'address', 'postal_code', 'city', 'country', 'tel1', 'tel2', \
+                        'email', 'comment', 'identify_number', 'OUR_DETAIL']
+    
+        def __str__(self):
+            return self.name
+    
+        def edit(self, xfer):
+            if self.id == 1:  # pylint: disable=no-member
+                xfer.remove_component('lbl_structure_type')
+                xfer.remove_component('structure_type')
+            return AbstractContact.edit(self, xfer)
+    
+        def show(self, xfer):
+            if self.id == 1:  # pylint: disable=no-member
+                xfer.remove_component('lbl_structure_type')
+                xfer.remove_component('structure_type')
+            return AbstractContact.show(self, xfer)
+    
+        def can_delete(self):
+            msg = AbstractContact.can_delete(self)
+            if msg == '':
+                if self.id == 1:  # pylint: disable=no-member
+                    msg = _("You cannot delete this legal entity!")
+            return msg
+    
+        class Meta(object):
+            # pylint: disable=no-init
+            verbose_name = _('legal entity')
+            verbose_name_plural = _('legal entities')
+
+    class Responsability(LucteriosModel):
+        individual = models.ForeignKey(Individual, verbose_name=_('individual'), null=False)
+        legal_entity = models.ForeignKey(LegalEntity, verbose_name=_('legal entity'), null=False)
+        functions = models.ManyToManyField(Function, verbose_name=_('functions'), blank=True)
+        ...
+
 Then, to use default form generation, you need to add a few tables:
 
-    <classname> __ showfields = {} # fields present in auto generated show form
-    <classname> __ editfields = {} # fields present in auto generated edit form
-    <classname> __ SearchFields = {} # fields present in auto generated search form
-    default_fields = {}
+**[class name lower case]__showfields**  
+List of fields present in auto generated show form.  
+Its a `dico` structure of list with each key is the label of a new tab in the screen. 
+The key empty correspond to the header of screen without tab.  
+If it is a `list`, all field will be in header of screen without tab.  
+In the key, number before '@' sign will be remove: it's user to sort tab.  
+The using of `none` like a field name, include in this place, the fields list of inherited class.  
+If you want include many-to-one field, add it '_set' in suffix to the class name lower of this field linked.  
+**[class name lower case]__editfields**  
+List of fields present in auto generated edit form
+There are the same syntax that for showfields list.  
+**[class name lower case]__searchfields**  
+List of fields present in auto generated search form  
+It's a `list` structure.
+The using of `none` like a field name, include in this place, the fields list of inherited class.  
+**default_fields**  
+List of fields present in auto generated grid or list  
+It's a `list` structure.
+**print_fields**  
+List of fields present in report editor for print list or label  
+It's a `list` structure.
 
-You should look at "lucterios.contacts.models" to understand the syntax.
-
-Finaly, some additionnal functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these models.
+Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these models.
 
 # Create view
 Here is one of the powerfull adds of Lucterios
