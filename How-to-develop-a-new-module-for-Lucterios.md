@@ -20,9 +20,11 @@ To add this new module in your "dev" instance, use this command:
 
 _note1:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
 
-_note2:_ To be assure the multi-language and translation, add in top of each module:
+_note2:_ To be assure the multi-language and translation, add this inclusion in your modules:
 
     from django.utils.translation import ugettext_lazy as _
+
+see: https://docs.djangoproject.com/fr/1.8/topics/i18n/translation/
 
 _note3:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in top of each module:
 
@@ -30,6 +32,7 @@ _note3:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in t
     from __future__ import unicode_literals
 
 and to use the module `django.utils.six` to convert string value.  
+see: https://docs.djangoproject.com/en/1.8/topics/python3/
 
 # Create models
 Models are mainly Django's models with some little differences.
