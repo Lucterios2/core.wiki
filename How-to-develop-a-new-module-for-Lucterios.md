@@ -2,7 +2,7 @@ _Prerequisite:_ To install Lucterios V2 and have an instance created.
 In the reste of this tutorial, we call "dev" your working instance and we suppose you want to create the module "foobar"
 
 # Create new module
-We are in the Django's world, so a Lucterios module is, in fact, a Django application using Lucterios capabilities
+We are in the Django's world, so a Lucterios module is, in fact, a Django application using Lucterios capabilities  
 So it's very simple:
 
 `python manager_dev.py startapp foobar`
@@ -10,6 +10,7 @@ So it's very simple:
 Then, you need to add and update this in your `foobar/__init__.py`:
 
     # -*- coding: utf-8 -*-
+    from __future__ import unicode_literals
     __version__ = "my version number"
     __title__ = "my title"
 
@@ -18,6 +19,13 @@ To add this new module in your "dev" instance, use this command:
 `lucterios_admin.py modif --name dev --module lucterios.contacts,foobar`
 
 _note:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
+
+_note:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in top of each module:
+
+    # -*- coding: utf-8 -*-
+    from __future__ import unicode_literals
+
+and to use the module `django.utils.six` to convert string value.  
 
 # Create models
 Models are mainly Django's models with some little differences.
