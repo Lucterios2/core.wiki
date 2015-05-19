@@ -18,9 +18,13 @@ To add this new module in your "dev" instance, use this command:
 
 `lucterios_admin.py modif --name dev --module lucterios.contacts,foobar`
 
-_note:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
+_note1:_ If you want that foobar either in a sub package (ex `mypackage.foobar`) will require manually moved after recreating package `mypackage` and its `__init__.py`
 
-_note:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in top of each module:
+_note2:_ To be assure the multi-language and translation, add in top of each module:
+
+    from django.utils.translation import ugettext_lazy as _
+
+_note3:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in top of each module:
 
     # -*- coding: utf-8 -*-
     from __future__ import unicode_literals
