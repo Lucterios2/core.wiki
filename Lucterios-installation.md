@@ -4,12 +4,26 @@
 --- TO DO ---
 
 ## perquisite for Mac OS X (10.7 and more)
---- TO DO ---
+`sudo brew install libxml2 libxslt`
+
+For python 2:  
+`sudo easy_install pip`
+
+For python 3 (better):  
+`sudo brew install python3`  
+`sudo pip3 install --upgrade pip`
 
 ## perquisite for Linux (debian like)
-`sudo apt-get install -y python-pip python3-pip python-dev python3-dev libxml2-dev libxslt-dev libjpeg-dev libfreetype6 libfreetype6-dev zlib1g-dev`
+`sudo apt-get install -y libxml2-dev libxslt-dev libjpeg-dev libfreetype6 libfreetype6-dev zlib1g-dev`
+
+For python 2:  
+`sudo apt-get install -y python-pip python-dev`
+
+For python 3 (better):  
+`sudo apt-get install -y python3-pip python3-dev`
 
 ## perquisite for Linux (RPM like)
+For python 2 only:  
 `sudo yum install -y python-devel libxml2-devel libxslt-devel libjpeg-devel`  
 For RHEL or CentOS:  
 `sudo easy_install pip`  
