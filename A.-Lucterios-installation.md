@@ -1,9 +1,12 @@
-# Perquisite
+# Fast installation
 
-## For Windows (7 and more)
+# Manual installation
+## Perquisite
+
+### For Windows (7 and more)
 --- TO DO ---
 
-## For Mac OS X (10.7 and more)
+### For Mac OS X (10.7 and more)
 `sudo brew install libxml2 libxslt`
 
 For python 2:  
@@ -13,7 +16,7 @@ For python 3 (better):
 `sudo brew install python3`  
 `sudo pip3 install --upgrade pip`
 
-## For Linux (debian like)
+### For Linux (debian like)
 `sudo apt-get install -y libxml2-dev libxslt-dev libjpeg-dev libfreetype6 libfreetype6-dev zlib1g-dev`
 
 For python 2:  
@@ -22,7 +25,7 @@ For python 2:
 For python 3 (better):  
 `sudo apt-get install -y python3-pip python3-dev`
 
-## For Linux (RPM like)
+### For Linux (RPM like)
 For python 2 only:  
 `sudo yum install -y python-devel libxml2-devel libxslt-devel libjpeg-devel`  
 For RHEL or CentOS:  
@@ -30,6 +33,6 @@ For RHEL or CentOS:
 Other RPM Linux:  
 `sudo yum install -y python-pip libfreetype6 libfreetype6-devel`
 
-# Install with pip
+## Install with pip
 After requisite, open a console window and use with pip command (root access needed for Linux or Mac):  
 `pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard`
