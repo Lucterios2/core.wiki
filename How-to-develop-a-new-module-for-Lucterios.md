@@ -114,31 +114,34 @@ For example, studies the `LegalEntity` model of `contacts`:
 
 Then, to use default form generation, you need to add a few tables:
 
-**[class name lower case]__showfields**  
+**get_default_fields()**  
+List of fields present in auto generated grid or list.  
+It's a `list` structure.  
+If not override, this method return list of Django field names.  
+
+**get_show_fields()**  
 List of fields present in auto generated show form.  
 Its a `dico` structure of list with each key is the label of a new tab in the screen. 
 The key empty correspond to the header of screen without tab.  
 If it is a `list`, all field will be in header of screen without tab.  
 In the key, number before '@' sign will be remove: it's user to sort tab.  
-The using of `none` like a field name, include in this place, the fields list of inherited class.  
-If you want include many-to-one field, add it '_set' in suffix to the class name lower of this field linked.  .
+If you want include many-to-one field, add it '_set' in suffix to the class name lower of this field linked.  
+If not override, this method return the list returned by get_default_fields().  
 
-**[class name lower case]__editfields**  
+**get_edit_fields()**  
 List of fields present in auto generated edit form.  
-There are the same syntax that for showfields list.  
+There are the same syntax that for get_show_fields method.  
+If not override, this method return the list returned by get_show_fields().  
 
-**[class name lower case]__searchfields**  
+**get_search_fields()**  
 List of fields present in auto generated search form.    
 It's a `list` structure.  
-The using of `none` like a field name, include in this place, the fields list of inherited class.  
+If not override, this method return the list returned by get_default_fields().  
 
-**default_fields**  
-List of fields present in auto generated grid or list.  
-It's a `list` structure.  
-
-**print_fields**  
+**get_print_fields()**  
 List of fields present in report editor for print list or label.  
 It's a `list` structure.  
+If not override, this method return the list returned by get_default_fields().  
 
 Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these models.
 
