@@ -11,6 +11,12 @@ Lucterios module to manage legal entities and individuals.
 * Allow to define customize fields
 * Configuration
 
+## documents
+Lucterios module to manage documentation.
+* Add, modify and delete folders with tree organisation
+* Add, modify and delete documentations
+* Show and search documentation with group permission using of each folder
+
 # "Appli" modules
 To link a set of module in a homogenous application, using an "appli" module allows to customize this application: title, icon, ...
 
