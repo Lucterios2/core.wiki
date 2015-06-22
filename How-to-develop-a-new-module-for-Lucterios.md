@@ -43,16 +43,41 @@ For example, studies the `LegalEntity` model of `contacts`:
 
     class LegalEntity(AbstractContact):
         name = models.CharField(_('name'), max_length=100, blank=False)
-        structure_type = models.ForeignKey('StructureType', verbose_name=_('structure type'), null=True, on_delete=models.SET_NULL)
+        structure_type = models.ForeignKey('StructureType', verbose_name=_('structure type'), \
+                                            null=True, on_delete=models.SET_NULL)
         identify_number = models.CharField(_('identify number'), max_length=100, blank=True)
     
-        legalentity__showfields = {_('001@Identity'):['name', 'structure_type', None, 'identify_number'], _('002@Management'):['responsability_set']}
-        legalentity__editfields = ['name', 'structure_type', None, 'identify_number']
-        legalentity__searchfields = ['name', 'structure_type', None, 'identify_number', \
-                'responsability_set.individual.firstname', 'responsability_set.individual.lastname', 'responsability_set.functions']
-        default_fields = ["name", 'tel1', 'tel2', 'email']
-        print_fields = ["name", 'structure_type', 'address', 'postal_code', 'city', 'country', 'tel1', 'tel2', \
-                        'email', 'comment', 'identify_number', 'OUR_DETAIL']
+        @classmethod
+        def get_show_fields(cls):
+            ident_field = ['name', 'structure_type']
+            ident_field.extend(super(LegalEntity, cls).get_show_fields())
+            ident_field.append('identify_number')
+            res_fields = {_('001@Identity'):ident_field, _('002@Management'):['responsability_set']}
+            return res_fields
+
+        @classmethod
+        def get_edit_fields(cls):
+            res_fields = ['name', 'structure_type']
+            res_fields.extend(super(LegalEntity, cls).get_edit_fields())
+            res_fields.append('identify_number')
+            return res_fields
+
+        @classmethod
+        def get_search_fields(cls):
+            res_fields = ['name', 'structure_type']
+            res_fields.extend(super(LegalEntity, cls).get_search_fields())
+            res_fields.extend(['identify_number', 'responsability_set.individual.firstname', \
+                        'responsability_set.individual.lastname', 'responsability_set.functions'])
+            return res_fields
+
+        @classmethod
+        def get_default_fields(cls):
+            return ["name", 'tel1', 'tel2', 'email']
+
+        @classmethod
+        def get_print_fields(cls):
+            return ["name", 'structure_type', 'address', 'postal_code', 'city', 'country', 'tel1', \                   
+                    'tel2', 'email', 'comment', 'identify_number', 'OUR_DETAIL']
     
         def __str__(self):
             return self.name
