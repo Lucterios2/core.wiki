@@ -1,5 +1,11 @@
 # Fast installation
 
+## For Windows (7 and more)
+--- TO DO ---
+
+## For Mac OS X (10.7 and more)
+
+
 # Manual installation
 ## Perquisite
 
