@@ -3,8 +3,11 @@
 ## For Windows (7 and more)
 --- TO DO ---
 
-## For Mac OS X (10.7 and more)
-
+## For Unix/Linux/Mac OS X
+Open a shell prompt and launch:  
+`curl -s https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --`
+or   
+`wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash`
 
 # Manual installation
 ## Perquisite
