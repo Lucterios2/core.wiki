@@ -1,6 +1,8 @@
 # Fast installation
 
 ## For Windows (7 and more)
+Open and launch the PowerShell script:
+`https://raw.githubusercontent.com/Lucterios2/core/master/utils/XXXXXX`  
 --- TO DO ---
 
 ## For Unix/Linux/Mac OS X
