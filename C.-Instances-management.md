@@ -24,3 +24,8 @@ this will create an instance named "myInstance" on directory "/path/to/my/new/in
       -f FILENAME, --file=FILENAME:       file name for restor or archive
       -i INSTANCE_PATH, --instance_path=INSTANCE_PATH: 
                                           Directory of instance storage
+
+## update with Lucterios admin tools
+`export extra_url="http://v2.lucterios.org/simple"`  
+`lucterios_admin.py update`
+
