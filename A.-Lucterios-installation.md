@@ -9,7 +9,7 @@ Open and launch the PowerShell script:
 Open a shell prompt and launch:  
 `curl -s https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --`  
 or   
-`wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash`  
+`wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --`  
 
 # Manual installation
 ## Perquisite
