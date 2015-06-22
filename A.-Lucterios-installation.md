@@ -1,7 +1,7 @@
 # Fast installation
 
 ## For Windows (7 and more)
-Open and launch the PowerShell script:
+Open and launch the PowerShell script:  
 `https://raw.githubusercontent.com/Lucterios2/core/master/utils/XXXXXX`  
 --- TO DO ---
 
@@ -31,10 +31,12 @@ For python 3 (better):
 `sudo apt-get install -y libxml2-dev libxslt-dev libjpeg-dev libfreetype6 libfreetype6-dev zlib1g-dev`
 
 For python 2:  
-`sudo apt-get install -y python-pip python-dev`
+`sudo apt-get install -y python-pip python-dev`  
+`sudo apt-get install -y python-tk python-imaging`
 
 For python 3 (better):  
-`sudo apt-get install -y python3-pip python3-dev`
+`sudo apt-get install -y python3-pip python3-dev`  
+`sudo apt-get install -y python3-tk python3-imaging`
 
 ### For Linux (RPM like)
 For python 2 only:  
@@ -42,7 +44,8 @@ For python 2 only:
 For RHEL or CentOS:  
 `sudo easy_install pip`  
 Other RPM Linux:  
-`sudo yum install -y python-pip libfreetype6 libfreetype6-devel`
+`sudo yum install -y python-pip libfreetype6 libfreetype6-devel`  
+`sudo yum install -y tkinter`
 
 ## Install with pip
 After requisite, open a console window and use with pip command (root access needed for Linux or Mac):  
