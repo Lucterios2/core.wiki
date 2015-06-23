@@ -10,11 +10,11 @@ Open and launch the PowerShell script:
 ## For Unix/Linux/Mac OS X
 Open a shell prompt and launch:  
 
-   curl -s https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
+    curl -s https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
 
 or   
 
-   wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
+    wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
 
 # Manual installation
 ## Perquisite
@@ -52,19 +52,18 @@ For python 3 (better):
 ### For Linux (RPM like)
 For python 2 only:  
 
-   sudo yum install -y python-devel libxml2-devel libxslt-devel libjpeg-devel
+    sudo yum install -y python-devel libxml2-devel libxslt-devel libjpeg-devel
 
 For RHEL or CentOS:  
 
-   sudo easy_install pip
+    sudo easy_install pip
 
 Other RPM Linux:  
 
-   sudo yum install -y python-pip libfreetype6 libfreetype6-devel
-   sudo yum install -y tkinter
+    sudo yum install -y python-pip libfreetype6 libfreetype6-devel
+    sudo yum install -y tkinter
 
 ## Install with pip
 After requisite, open a console window and use with pip command (root access needed for Linux or Mac):  
 
-   pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard
-
+    pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard
