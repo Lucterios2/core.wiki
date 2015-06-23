@@ -39,7 +39,7 @@ Start supervisor configuration:
 `supervisorctl reread`  
 `supervisorctl reload`  
 
-Your Lucterios serveur runs on `http://127.0.0.1:<port>`  
+Your Lucterios server runs on `http://127.0.0.1:<port>`  
 
 # Configure nginx
 nginx is a very fast and small web server.  
