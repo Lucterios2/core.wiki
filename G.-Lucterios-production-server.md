@@ -2,9 +2,11 @@ Tutorial to install a Lucterios application for production using on Linux Ubuntu
 
 # Prerequisit
 
-    apt-get install build-essential python3-dev python3-pip
-    apt-get install postgresql postgresql-contrib nginx supervisor
-    pip install virtualenv gunicorn
+    sudo apt-get install build-essential python3-dev python3-pip
+    sudo apt-get install  libxml2 libxml2-dev libxslt1 libxslt1-dev
+    sudo apt-get install zlib1g-dev
+    sudo apt-get install postgresql postgresql-contrib nginx supervisor
+    sudo pip install virtualenv gunicorn
 
 # Database creation
 Using PostgreSql.  
