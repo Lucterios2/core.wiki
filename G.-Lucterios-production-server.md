@@ -6,7 +6,7 @@ Tutorial to install a Lucterios application for production using on Linux Ubuntu
     sudo apt-get install  libxml2 libxml2-dev libxslt1 libxslt1-dev
     sudo apt-get install zlib1g-dev
     sudo apt-get install postgresql postgresql-contrib nginx supervisor
-    sudo pip install virtualenv gunicorn
+    sudo pip install virtualenv
 
 # Database creation
 Using PostgreSql.  
@@ -20,6 +20,7 @@ Using PostgreSql.
     cd <working_path>
     python3 $(which virtualenv) virt
     source virt/bin/activate
+    pip install gunicorn
     pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard
     lucterios_admin.py add -n <instance_name> -p lucterios.standard -m lucterios.contacts,lucterios.documents -d "postgresql:name=$DBNAME,user=$USERNAME,password=$PASSWD,host=localhost"
 
