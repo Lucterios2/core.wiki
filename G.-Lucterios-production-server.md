@@ -1,4 +1,4 @@
-Tutorial to install a Lucterios application for production using on Linux Ubuntu server.
+Tutorial to install a Lucterios application for production using on Linux Ubuntu 14.04 LTS server.
 
 # Prerequisit
 
