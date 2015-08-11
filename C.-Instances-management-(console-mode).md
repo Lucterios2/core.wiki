@@ -26,6 +26,6 @@ this will create an instance named "myInstance" on directory "/path/to/my/new/in
                                           Directory of instance storage
 
 ## update with Lucterios admin tools
-`export extra_url="http://v2.lucterios.org/simple"`  
+`export extra_url="http://pypi.lucterios.org/simple"`  
 `lucterios_admin.py update`
 
