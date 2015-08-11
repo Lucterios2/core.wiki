@@ -82,18 +82,6 @@ For example, studies the `LegalEntity` model of `contacts`:
         def __str__(self):
             return self.name
     
-        def edit(self, xfer):
-            if self.id == 1:  # pylint: disable=no-member
-                xfer.remove_component('lbl_structure_type')
-                xfer.remove_component('structure_type')
-            return AbstractContact.edit(self, xfer)
-    
-        def show(self, xfer):
-            if self.id == 1:  # pylint: disable=no-member
-                xfer.remove_component('lbl_structure_type')
-                xfer.remove_component('structure_type')
-            return AbstractContact.show(self, xfer)
-    
         def can_delete(self):
             msg = AbstractContact.can_delete(self)
             if msg == '':
@@ -143,7 +131,26 @@ List of fields present in report editor for print list or label.
 It's a `list` structure.  
 If not override, this method return the list returned by get_default_fields().  
 
-Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these models.
+# Create editors
+Editors are optional module to customize default editors.
+
+For example, studies the `LegalEntity` editor of `contacts`:
+
+    class LegalEntityEditor(AbstractContactEditor):
+
+        def edit(self, xfer):
+            if self.item.id == 1:  # pylint: disable=no-member
+                xfer.remove_component('lbl_structure_type')
+                xfer.remove_component('structure_type')
+            return AbstractContactEditor.edit(self, xfer)
+    
+        def show(self, xfer):
+            if self.item.id == 1:  # pylint: disable=no-member
+                xfer.remove_component('lbl_structure_type')
+                xfer.remove_component('structure_type')
+            return AbstractContactEditor.show(self, xfer)
+    
+Some additional functions 'edit', 'show', 'can_delete', 'saving' may be added to customize specific behavior of these editor.
 
 # Create view
 Here is one of the powerfull adds of Lucterios
