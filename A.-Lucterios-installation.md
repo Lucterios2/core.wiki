@@ -20,7 +20,21 @@ or
 ## Perquisite
 
 ### For Windows (7 and more)
---- TO DO ---
+Download and install Python (3.4 recommended):   
+Windows 64 bits: https://www.python.org/ftp/python/3.4.3/python-3.4.3.amd64.msi   
+Windows 32 bits: https://www.python.org/ftp/python/3.4.3/python-3.4.3.msi  
+
+Change PATH environment variable:
+
+    PATH="%PATH%;c:\Python34;c:\Python34\Scripts"  
+
+Download lxml (http://www.lfd.uci.edu/~gohlke/pythonlibs/#lxml):  
+Windows 64 bits: lxml‑3.4.4‑cp34‑none‑win_amd64.whl   
+Windows 32 bits: lxml‑3.4.4‑cp34‑none‑win32.whl  
+and install with command:  
+
+    easy_install lxml‑3.4.4‑cp34‑none‑win_amd64.whl
+
 
 ### For Mac OS X (10.7 and more)
 
