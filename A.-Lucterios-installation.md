@@ -36,6 +36,13 @@ and install with command:
     easy_install lxml‑3.4.4‑cp34‑none‑win_amd64.whl
 
 
+Download pycrypto (https://www.dropbox.com/s/n6rckn0k6u4nqke/pycrypto-2.6.1.zip?dl=0):  
+Windows 64 bits: pycrypto-2.6.1‑cp34‑none‑win_amd64.whl   
+Windows 32 bits: pycrypto-2.6.1‑cp34‑none‑win32.whl  
+and install with command:  
+
+    easy_install pycrypto-2.6.1‑cp34‑none‑win_amd64.whl   
+
 ### For Mac OS X (10.7 and more)
 
     sudo brew install libxml2 libxslt
