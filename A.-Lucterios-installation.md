@@ -1,7 +1,7 @@
 # Fast installation
 
 ## For Windows (7 and more)
-Launch the PowerShell commands:  
+Launch the PowerShell 4.0 commands:  
 
     Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.ps1' -OutFile install.ps1
     powershell.exe -ExecutionPolicy Bypass -File .\install.ps1
