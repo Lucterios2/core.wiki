@@ -1,9 +1,10 @@
 # Fast installation
 
 ## For Windows (7 and more)
-Launch the PowerShell command:  
+Launch the PowerShell commands:  
 
-    powershell -nop -c "iex(New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.ps1')"
+    Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.ps1' -OutFile install.ps1
+    powershell.exe -ExecutionPolicy Bypass -File .\install.ps1
 
 ## For Unix/Linux/Mac OS X
 Open a shell prompt and launch:  
