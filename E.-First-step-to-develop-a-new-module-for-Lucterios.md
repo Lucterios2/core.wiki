@@ -184,6 +184,13 @@ This class and it's decorators is sufficient to add or edit a custom field in an
     - menu_desc: test description of the menu item
 You should check `lucterios.contacts.views_contacts` to understand the full syntax.
 
+By default, django creates 3 permission by entity model: change, add and delete. The names are made this way:
+    - change_<lower case entity name>
+    - add_<lower case entity name>
+    - delete_<lower case entity name>
+
+To define other permissions, you need to add them the django's way: [see django's permissions documentation](https://docs.djangoproject.com/en/1.8/topics/auth/customizing/#custom-permissions)
+
 In those classes, inheritance is the main aspect:  
 1 `XferListEditor`: To display the registration list of a model  
 2 `XferShowEditor`: To display (read-only) recording of the model  
