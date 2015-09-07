@@ -1,7 +1,7 @@
 # Fast installation
 
 ## For Windows (7 and more)
-Launch the PowerShell 4.0 commands:  
+Launch the PowerShell 2.0 (or more) commands:  
 
     Import-Module BitsTransfer
     Start-BitsTransfer -Source 'https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.ps1'
