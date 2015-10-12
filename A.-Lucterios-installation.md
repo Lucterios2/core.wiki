@@ -4,17 +4,17 @@
 Launch the PowerShell 2.0 (or more) commands:  
 
     Import-Module BitsTransfer
-    Start-BitsTransfer -Source 'https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.ps1'
+    Start-BitsTransfer -Source 'https://raw.githubusercontent.com/Lucterios2/setup/master/install.ps1'
     powershell.exe -ExecutionPolicy Bypass -File .\install.ps1
 
 ## For Unix/Linux/Mac OS X
 Open a shell prompt and launch:  
 
-    curl -s https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
+    curl -s https://raw.githubusercontent.com/Lucterios2/setup/master/install.sh | bash -s --
 
 or   
 
-    wget -O - https://raw.githubusercontent.com/Lucterios2/core/master/utils/install.sh | bash -s --
+    wget -O - https://raw.githubusercontent.com/Lucterios2/setup/master/install.sh | bash -s --
 
 # Manual installation
 ## Perquisite
