@@ -87,4 +87,4 @@ Other RPM Linux:
 ## Install with pip
 After requisite, open a console window and use with pip command (root access needed for Linux or Mac):  
 
-    pip install --extra-index-url http://pypi.lucterios.org/simple --trusted-host pypi.lucterios.org -U lucterios-standard
+    pip install -U lucterios-standard
