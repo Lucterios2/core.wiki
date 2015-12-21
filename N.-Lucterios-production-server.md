@@ -21,8 +21,9 @@ Using PostgreSql.
     python3 $(which virtualenv) virt
     source virt/bin/activate
     pip install gunicorn
-    pip install --extra-index-url http://v2.lucterios.org/simple --trusted-host v2.lucterios.org -U lucterios-standard
-    lucterios_admin.py add -n <instance_name> -p lucterios.standard -m lucterios.contacts,lucterios.documents -d "postgresql:name=$DBNAME,user=$USERNAME,password=$PASSWD,host=localhost"
+    pip install -U lucterios-standard
+    lucterios_admin.py add -n <instance_name> -p lucterios.standard -m lucterios.contacts,lucterios.mailing,lucterios.documents -d "postgresql:name=$DBNAME,user=$USERNAME,password=$PASSWD,host=localhost"
+    python manage_<instance_name>.py collectstatic --noinput
 
 # Configure gunicorn and supervisor
 Add file "/etc/supervisor/conf.d/lucterios.conf":
@@ -30,8 +31,7 @@ Add file "/etc/supervisor/conf.d/lucterios.conf":
     [program:<instance_name>]
     environment=DJANGO_SETTINGS_MODULE='<instance_name>.settings'
     directory=<working_path>
-    command=<working_path>/virt/bin/gunicorn lucterios.framework.wsgi
-    bind=127.0.0.1:<port>
+    command=<working_path>/virt/bin/gunicorn lucterios.framework.wsgi --bind=127.0.0.1:<port>
     user=<user>
     autostart=true
     autorestart=true
@@ -58,7 +58,9 @@ Add file "/etc/nginx/sites-available/lucterios":
        location /<instance_name>/web {
            alias <working_path>/virt/lib/python3.4/site-packages/lucterios/web/;
        }
-
+       location /<instance_name>/static/ {
+           alias <working_path>/<working_path>/static/;
+       }
        location ~ ^/<instance_name>(/?)(.*) { 
            proxy_pass http://127.0.0.1:<port>/$2$is_args$args;
 	   proxy_redirect http://127.0.0.1:<port> http://<my_domaine>/<instance_name>;
