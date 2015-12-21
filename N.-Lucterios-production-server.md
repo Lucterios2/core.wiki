@@ -22,7 +22,7 @@ Using PostgreSql.
     source virt/bin/activate
     pip install gunicorn
     pip install -U lucterios-standard
-    lucterios_admin.py add -n <instance_name> -p lucterios.standard -m lucterios.contacts,lucterios.mailing,lucterios.documents -d "postgresql:name=$DBNAME,user=$USERNAME,password=$PASSWD,host=localhost"
+    lucterios_admin.py add -n <instance_name> -p lucterios.standard -m lucterios.contacts,lucterios.mailing,lucterios.documents -d "postgresql:name=$DBNAME,user=$USERNAME,password=$PASSWD,host=localhost" -e "USE_X_FORWARDED_HOST=True,FORCE_SCRIPT_NAME='/<instance_name>'"
     python manage_<instance_name>.py collectstatic --noinput
 
 # Configure gunicorn and supervisor
@@ -39,8 +39,7 @@ Add file "/etc/supervisor/conf.d/lucterios.conf":
     redirect_stderr=true
 
 Start supervisor configuration:  
-`supervisorctl reread`  
-`supervisorctl reload`  
+`sudo service supervisor restart`  
 
 Your Lucterios server runs on `http://127.0.0.1:<port>`  
 
@@ -74,6 +73,6 @@ Add symbolic link:
 `ln -s /etc/nginx/sites-available/lucterios /etc/nginx/sites-enabled/`  
 
 And re-start web server:  
-`/etc/init.d/nginx restart`  
+`sudo service nginx restart`
 
 Your Lucterios web application is enabled on `http://<my_domaine>/<instance_name>`
