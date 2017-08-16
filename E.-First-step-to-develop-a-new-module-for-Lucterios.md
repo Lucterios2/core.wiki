@@ -32,7 +32,7 @@ _note3:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in t
     from __future__ import unicode_literals
 
 and to use the module `django.utils.six` to convert string value.  
-see: https://docs.djangoproject.com/en/1.8/topics/python3/
+see: https://docs.djangoproject.com/en/1.9/topics/python3/
 
 # Create models
 Models are mainly Django's models with some little differences.
