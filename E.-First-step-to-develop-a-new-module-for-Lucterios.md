@@ -24,7 +24,7 @@ _note2:_ To be assure the multi-language and translation, add this inclusion in 
 
     from django.utils.translation import ugettext_lazy as _
 
-see: https://docs.djangoproject.com/fr/1.8/topics/i18n/translation/
+see: https://docs.djangoproject.com/fr/1.9/topics/i18n/translation/
 
 _note3:_ To be compatible to Python 2.x and Python 3.x, we recommend to add in top of each module:
 
