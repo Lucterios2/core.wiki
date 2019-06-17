@@ -33,28 +33,18 @@ or
 ## Perquisite
 
 ### For Windows (7 and more)
-Download and install Python (3.4 recommended):   
-Windows 64 bits: https://www.python.org/ftp/python/3.4.3/python-3.4.3.amd64.msi   
-Windows 32 bits: https://www.python.org/ftp/python/3.4.3/python-3.4.3.msi  
+Download and install Python (3.7 recommended):   
+Windows 64 bits: https://www.python.org/ftp/python/3.7.3/python-3.7.3-amd64.exe
 
 Change PATH environment variable:
 
-    PATH="%PATH%;c:\Python34;c:\Python34\Scripts"  
+    PATH="%PATH%;c:\Python37;c:\Python37\Scripts"  
 
 Download lxml (http://www.lfd.uci.edu/~gohlke/pythonlibs/#lxml):  
-Windows 64 bits: lxml‑3.4.4‑cp34‑none‑win_amd64.whl   
-Windows 32 bits: lxml‑3.4.4‑cp34‑none‑win32.whl  
+Windows 64 bits: lxml‑4.3.4‑cp37‑cp37m‑win_amd64.whl
 and install with command:  
 
-    easy_install lxml‑3.4.4‑cp34‑none‑win_amd64.whl
-
-
-Download pycrypto (https://www.dropbox.com/s/n6rckn0k6u4nqke/pycrypto-2.6.1.zip?dl=0):  
-Windows 64 bits: pycrypto-2.6.1‑cp34‑none‑win_amd64.whl   
-Windows 32 bits: pycrypto-2.6.1‑cp34‑none‑win32.whl  
-and install with command:  
-
-    easy_install pycrypto-2.6.1‑cp34‑none‑win_amd64.whl   
+    easy_install lxml‑4.3.4‑cp37‑cp37m‑win_amd64.whl
 
 ### For Mac OS X (10.7 and more)
 
@@ -72,22 +62,10 @@ For python 3 (better):
 ### For Linux (debian like)
 
     sudo apt-get install -y libxml2-dev libxslt-dev libjpeg-dev libfreetype6 libfreetype6-dev zlib1g-dev
-
-For python 2:  
-
-    sudo apt-get install -y python-pip python-dev
-    sudo apt-get install -y python-tk python-imaging
-
-For python 3 (better):  
-
     sudo apt-get install -y python3-pip python3-dev
     sudo apt-get install -y python3-tk python3-imaging
 
 ### For Linux (RPM like)
-For python 2 only:  
-
-    sudo yum install -y python-devel libxml2-devel libxslt-devel libjpeg-devel
-
 For RHEL or CentOS:  
 
     sudo easy_install pip
